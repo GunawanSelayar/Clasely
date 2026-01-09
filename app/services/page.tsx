@@ -23,7 +23,7 @@ export default async function Services() {
     ]
 
     return (
-        <div className="min-h-screen bg-black text-white py-24 sm:py-32 relative overflow-hidden">
+        <div className="min-h-screen bg-transparent text-white pt-24 pb-12 relative overflow-hidden">
             {/* Background Pattern */}
             <div className="absolute inset-0 z-0 opacity-20"
                 style={{
@@ -32,25 +32,37 @@ export default async function Services() {
                 }}
             />
 
-            <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 w-full">
                 <div className="mx-auto max-w-2xl lg:text-center">
-                    <h2 className="text-base font-semibold leading-7 text-indigo-400">Layanan Kami</h2>
-                    <p className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                        Solusi Komprehensif untuk Anda
+                    <h2 className="text-sm font-bold tracking-[0.2em] text-indigo-400 uppercase bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400 animate-fade-in-up">
+                        Layanan Kami
+                    </h2>
+                    <p className="mt-3 text-4xl font-bold text-white sm:text-6xl animate-fade-in-up [animation-delay:100ms] opacity-0 fill-mode-forwards">
+                        Solusi Digital Premium
+                    </p>
+                    <p className="mt-6 text-lg leading-8 text-gray-300 animate-fade-in-up [animation-delay:200ms] opacity-0 fill-mode-forwards">
+                        Tingkatkan bisnis Anda dengan layanan profesional berstandar internasional.
                     </p>
                 </div>
-                <div className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
-                    <div className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-10 lg:max-w-none lg:grid-cols-3">
-                        {displayServices.map((service) => (
-                            <div key={service.id} className="group relative flex flex-col rounded-2xl bg-white/5 p-8 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:shadow-[0_20px_40px_-15px_rgba(255,255,255,0.05)]">
-                                <dt className="flex items-center gap-x-3 text-lg font-bold leading-7 text-white">
-                                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500/10 ring-1 ring-indigo-500/50 group-hover:bg-indigo-500 group-hover:text-white transition-colors">
-                                        ✨
+                <div className="mx-auto mt-12 max-w-2xl sm:mt-16 lg:mt-20 lg:max-w-none animate-fade-in-up [animation-delay:400ms] opacity-0 fill-mode-forwards">
+                    <div className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-8 lg:max-w-none lg:grid-cols-3">
+                        {displayServices.map((service, index) => (
+                            <div key={service.id}
+                                className="group relative flex flex-col rounded-3xl bg-white/5 p-8 border border-white/5 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:bg-white/10 hover:border-indigo-500/30 hover:shadow-[0_0_50px_-10px_rgba(99,102,241,0.2)]"
+                                style={{ animationDelay: `${500 + index * 100}ms` }}
+                            >
+                                <dt className="flex flex-col gap-y-4">
+                                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 ring-1 ring-white/10 group-hover:from-indigo-500 group-hover:to-purple-500 transition-all duration-300 shadow-lg group-hover:shadow-indigo-500/50">
+                                        <span className="text-2xl group-hover:scale-110 transition-transform duration-300">
+                                            {service.icon === 'chart' ? '📊' : service.icon === 'code' ? '💻' : '📢'}
+                                        </span>
                                     </div>
-                                    {service.title}
+                                    <div className="text-xl font-bold leading-7 text-white group-hover:text-indigo-300 transition-colors">
+                                        {service.title}
+                                    </div>
                                 </dt>
-                                <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-gray-400 group-hover:text-gray-200 transition-colors">
-                                    <p className="flex-auto">{service.description}</p>
+                                <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-gray-400 group-hover:text-gray-300 transition-colors">
+                                    <p className="flex-auto font-light tracking-wide">{service.description}</p>
                                 </dd>
                             </div>
                         ))}

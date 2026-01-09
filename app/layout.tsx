@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   description: 'Kami menyediakan layanan jasa profesional terbaik untuk kebutuhan bisnis Anda.',
 }
 
+import LiquidBackground from '@/app/components/LiquidBackground'
+
 export default function RootLayout({
   children,
 }: {
@@ -40,12 +42,8 @@ export default function RootLayout({
           relative
         `}
       >
-        {/* Ambient Background Effects */}
-        <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-900/10 rounded-full blur-[120px] animate-pulse" style={{ animationDuration: '4s' }} />
-          <div className="absolute top-[20%] right-[-5%] w-[30%] h-[30%] bg-blue-900/10 rounded-full blur-[100px] animate-pulse" style={{ animationDuration: '6s' }} />
-          <div className="absolute bottom-[-10%] left-[20%] w-[35%] h-[35%] bg-indigo-900/10 rounded-full blur-[120px] animate-pulse" style={{ animationDuration: '5s' }} />
-        </div>
+        {/* Global Liquid Background */}
+        <LiquidBackground />
 
         <Navbar />
 

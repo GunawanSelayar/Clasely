@@ -44,9 +44,9 @@ export default function Contact() {
     }
 
     return (
-        <div className="min-h-screen bg-black text-white py-24 sm:py-32 relative overflow-hidden">
+        <div className="min-h-screen bg-transparent text-white pt-20 pb-12 sm:pt-24 relative overflow-hidden">
             {/* Background Pattern */}
-            <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/30 via-black to-black opacity-50" />
+            <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/10 via-transparent to-transparent opacity-20" />
 
             <div className="relative z-10 px-6 lg:px-8">
                 <div className="mx-auto max-w-2xl text-center">
@@ -55,7 +55,7 @@ export default function Contact() {
                         Kami siap membantu mengembangkan bisnis Anda. Ceritakan kebutuhan Anda.
                     </p>
                 </div>
-                <form onSubmit={handleSubmit} className="mx-auto mt-16 max-w-xl sm:mt-20 p-8 rounded-3xl bg-white/5 ring-1 ring-white/10 backdrop-blur-sm shadow-2xl">
+                <form onSubmit={handleSubmit} className="mx-auto mt-8 max-w-xl sm:mt-12 p-8 rounded-3xl bg-white/5 ring-1 ring-white/10 backdrop-blur-sm shadow-2xl">
                     <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
                         <div>
                             <label htmlFor="first-name" className="block text-sm font-semibold leading-6 text-gray-200">
@@ -136,11 +136,11 @@ export default function Contact() {
                             </div>
                         </div>
                     </div>
-                    <div className="mt-10">
+                    <div className="mt-8 flex justify-center">
                         <button
                             type="submit"
                             disabled={isLoading}
-                            className="block w-full rounded-xl bg-white px-3.5 py-2.5 text-center text-sm font-bold text-black shadow-sm hover:bg-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 px-10 py-3 text-center text-sm font-bold text-white shadow-lg hover:shadow-indigo-500/30 hover:scale-105 hover:from-indigo-400 hover:to-purple-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             {isLoading ? 'Mengirim...' : 'Kirim Pesan'}
                         </button>

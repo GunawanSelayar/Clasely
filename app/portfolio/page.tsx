@@ -24,7 +24,7 @@ export default async function Portfolio() {
     ]
 
     return (
-        <div className="min-h-screen bg-black text-white py-20 relative overflow-hidden">
+        <div className="min-h-screen bg-transparent text-white py-20 relative overflow-hidden">
             {/* Background Effect */}
             <div className="absolute top-0 right-0 -mr-20 -mt-20 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[100px] pointer-events-none animate-pulse" />
             <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-[500px] h-[500px] bg-indigo-600/20 rounded-full blur-[100px] pointer-events-none animate-pulse" style={{ animationDelay: '2s' }} />

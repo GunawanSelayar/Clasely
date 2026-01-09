@@ -24,9 +24,9 @@ export default async function DashboardLayout({
     ]
 
     return (
-        <div className="flex min-h-screen bg-black">
+        <div className="flex min-h-screen bg-transparent">
             {/* Sidebar */}
-            <div className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-gray-900 border-r border-white/10">
+            <div className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 bg-gray-900/80 backdrop-blur-md border-r border-white/10 z-20">
                 <div className="flex-1 flex flex-col min-h-0 pt-5 pb-4">
                     <div className="flex items-center flex-shrink-0 px-4 mb-6">
                         <div className="h-8 w-8 rounded-full bg-indigo-500 flex items-center justify-center mr-3">
