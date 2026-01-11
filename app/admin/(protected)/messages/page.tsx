@@ -1,14 +1,16 @@
-import { prisma } from '@/lib/prisma'
+import { supabase } from "@/lib/supabase"
 import MessageList from './MessageList'
 
 export const dynamic = 'force-dynamic'
 
 async function getMessages() {
     try {
-        const messages = await prisma.message.findMany({
-            orderBy: { createdAt: 'desc' },
-        })
-        return messages
+        const { data: messages } = await supabase
+            .from('Message')
+            .select('*')
+            .order('createdAt', { ascending: false })
+
+        return messages || []
     } catch (error) {
         console.error('Failed to fetch messages:', error)
         return []

@@ -1,10 +1,18 @@
 import { NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { getSession } from '@/lib/auth'
+import { supabase } from '@/lib/supabase'
+import { getServerSession } from "next-auth"
+import { authOptions } from "@/lib/auth"
+import { randomUUID } from "crypto"
 
 export async function GET() {
     try {
-        const profile = await prisma.companyProfile.findFirst()
+        const { data: profile } = await supabase
+            .from('CompanyProfile')
+            .select('*')
+            .single() // Expect only one profile
+
+        // If no rows, single() returns null data and an error code (PGRST116), but sdk might differ
+        // We'll return {} if null
         return NextResponse.json(profile || {})
     } catch (error) {
         return NextResponse.json({ error: 'Failed to fetch profile' }, { status: 500 })
@@ -12,7 +20,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-    const session = await getSession()
+    const session = await getServerSession(authOptions)
     if (!session) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
@@ -22,46 +30,52 @@ export async function POST(request: Request) {
         const { name, description, vision, mission, contactEmail, contactPhone, address, values } = body
 
         // Check existing
-        const existing = await prisma.companyProfile.findFirst()
+        const { data: existing } = await supabase.from('CompanyProfile').select('id').single()
 
-        let profile
+        let profileData
+        let error
+
         if (existing) {
-            profile = await prisma.companyProfile.update({
-                where: { id: existing.id },
-                data: {
+            const { data, error: updateError } = await supabase
+                .from('CompanyProfile')
+                .update({
                     name,
                     description,
                     vision,
-                    mission,
-                    // Use existing if not provided (though frontend won't provide them, so we might need defaults if they were never there, but mostly they exist. 
-                    // However, if we don't include them in data, Prisma ignores them. 
-                    // But we extracted them from body, so if they are undefined, we should omit them from the data object.
-                    // Cleaner way: only include them if they match what we want.
-                    // But simpler: just pass what we have. If they are undefined, Prisma exclude? No, we need to construct object carefully.
-                    // Actually, if we just want to NOT update them, we shouldn't pass keys with undefined.
-                    // Let's rely on ...rest or manual construction.
-                    // Since we removed them from frontend, they are undefined.
-                    // We'll just NOT update them.
-                    values: JSON.stringify(values)
-                },
-            })
+                    mission: JSON.stringify(mission),
+                    values: JSON.stringify(values),
+                    updatedAt: new Date().toISOString()
+                })
+                .eq('id', existing.id)
+                .select('*')
+                .single()
+            profileData = data
+            error = updateError
         } else {
-            // Create requires them. We must provide dummy if missing.
-            profile = await prisma.companyProfile.create({
-                data: {
+            const { data, error: createError } = await supabase
+                .from('CompanyProfile')
+                .insert({
+                    id: randomUUID(),
                     name,
                     description,
                     vision,
-                    mission,
+                    mission: JSON.stringify(mission),
                     contactEmail: contactEmail || 'info@contact.com',
                     contactPhone: contactPhone || '-',
                     address: address || '-',
-                    values: JSON.stringify(values)
-                },
-            })
+                    values: JSON.stringify(values),
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                })
+                .select('*')
+                .single()
+            profileData = data
+            error = createError
         }
 
-        return NextResponse.json(profile)
+        if (error) throw error
+
+        return NextResponse.json(profileData)
     } catch (error) {
         console.error(error)
         return NextResponse.json({ error: 'Failed to save profile' }, { status: 500 })

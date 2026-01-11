@@ -1,37 +1,73 @@
-import { SignJWT, jwtVerify } from 'jose'
-import { cookies } from 'next/headers'
-import { NextRequest, NextResponse } from 'next/server'
+import { NextAuthOptions } from "next-auth"
+import CredentialsProvider from "next-auth/providers/credentials"
+import { supabase } from "@/lib/supabase"
+import bcrypt from "bcryptjs"
 
-const secretKey = process.env.AUTH_SECRET || 'your-secret-key-change-this'
-const key = new TextEncoder().encode(secretKey)
+export const authOptions: NextAuthOptions = {
+    session: {
+        strategy: "jwt",
+    },
+    pages: {
+        signIn: "/admin/login",
+        error: "/admin/login", // Redirect error to login page too
+    },
+    providers: [
+        CredentialsProvider({
+            name: "Credentials",
+            credentials: {
+                email: { label: "Email", type: "email" },
+                password: { label: "Password", type: "password" }
+            },
+            async authorize(credentials) {
+                if (!credentials?.email || !credentials?.password) {
+                    return null
+                }
 
-export async function encrypt(payload: any) {
-    return await new SignJWT(payload)
-        .setProtectedHeader({ alg: 'HS256' })
-        .setIssuedAt()
-        .setExpirationTime('24h')
-        .sign(key)
-}
+                // Cari admin berdasarkan email
+                const { data: admin } = await supabase
+                    .from('Admin')
+                    .select('*')
+                    .eq('email', credentials.email)
+                    .single()
 
-export async function decrypt(input: string): Promise<any> {
-    try {
-        const { payload } = await jwtVerify(input, key, {
-            algorithms: ['HS256'],
+                if (!admin) {
+                    return null
+                }
+
+                // Verifikasi password
+                const isPasswordValid = await bcrypt.compare(
+                    credentials.password,
+                    admin.password
+                )
+
+                if (!isPasswordValid) {
+                    return null
+                }
+
+                // Return user object (akan masuk ke token)
+                return {
+                    id: admin.id,
+                    email: admin.email,
+                    name: admin.name,
+                    role: admin.role,
+                }
+            }
         })
-        return payload
-    } catch (e) {
-        return null
+    ],
+    callbacks: {
+        async jwt({ token, user }) {
+            if (user) {
+                token.role = user.role
+                token.id = user.id
+            }
+            return token
+        },
+        async session({ session, token }) {
+            if (session?.user) {
+                session.user.role = token.role
+                session.user.id = token.id
+            }
+            return session
+        }
     }
-
-}
-
-export async function login(formData: FormData) {
-    // Verify credentials in API route, this helper is for token mgmt if needed
-    // But usually we do this in the API route.
-}
-
-export async function getSession() {
-    const session = (await cookies()).get('session')?.value
-    if (!session) return null
-    return await decrypt(session)
 }

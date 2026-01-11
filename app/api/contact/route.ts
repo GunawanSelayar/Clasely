@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
+import { supabase } from '@/lib/supabase'
+import { randomUUID } from 'crypto'
 
 export async function POST(request: Request) {
     try {
@@ -13,15 +14,20 @@ export async function POST(request: Request) {
             )
         }
 
-        const newMessage = await prisma.message.create({
-            data: {
+        const { data: newMessage, error } = await supabase
+            .from('Message')
+            .insert({
+                id: randomUUID(),
                 firstName,
                 lastName,
                 email,
                 phone: phone || '',
                 message,
-            },
-        })
+            })
+            .select('*')
+            .single()
+
+        if (error) throw error
 
         return NextResponse.json(newMessage)
     } catch (error) {

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
+import { supabase } from '@/lib/supabase'
 
 interface Props {
     params: Promise<{ id: string }>
@@ -11,9 +11,9 @@ export async function DELETE(
 ) {
     try {
         const { id } = await params
-        await prisma.message.delete({
-            where: { id },
-        })
+        const { error } = await supabase.from('Message').delete().eq('id', id)
+
+        if (error) throw error
 
         return NextResponse.json({ success: true })
     } catch (error) {
@@ -34,10 +34,14 @@ export async function PATCH(
         const body = await request.json()
         const { isRead } = body
 
-        const message = await prisma.message.update({
-            where: { id },
-            data: { isRead },
-        })
+        const { data: message, error } = await supabase
+            .from('Message')
+            .update({ isRead })
+            .eq('id', id)
+            .select('*')
+            .single()
+
+        if (error) throw error
 
         return NextResponse.json(message)
     } catch (error) {

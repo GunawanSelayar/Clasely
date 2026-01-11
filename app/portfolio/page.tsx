@@ -1,12 +1,14 @@
 import PortfolioGrid from './PortfolioGrid'
-import { prisma } from '@/lib/prisma'
+import { supabase } from "@/lib/supabase"
 
 async function getPortfolio() {
     try {
-        const portfolio = await prisma.portfolio.findMany({
-            orderBy: { createdAt: 'desc' }
-        })
-        return portfolio
+        const { data: portfolio } = await supabase
+            .from('Portfolio')
+            .select('*')
+            .order('createdAt', { ascending: false })
+
+        return portfolio || []
     } catch (error) {
         console.error('Failed to fetch portfolio:', error)
         return []

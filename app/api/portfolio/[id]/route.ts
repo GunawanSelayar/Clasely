@@ -1,12 +1,13 @@
 import { NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-import { getSession } from '@/lib/auth'
+import { supabase } from '@/lib/supabase'
+import { getServerSession } from "next-auth"
+import { authOptions } from "@/lib/auth"
 
 export async function PUT(
     request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    const session = await getSession()
+    const session = await getServerSession(authOptions)
     if (!session) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
@@ -15,15 +16,19 @@ export async function PUT(
 
     try {
         const body = await request.json()
-        // Extract updateable fields
         const { title, client, description, solution, technologies, imageUrl } = body
 
-        const portfolio = await prisma.portfolio.update({
-            where: { id },
-            data: { title, client, description, solution, technologies, imageUrl },
-        })
+        const { data: portfolio, error } = await supabase
+            .from('Portfolio')
+            .update({ title, client, description, solution, technologies, imageUrl })
+            .eq('id', id)
+            .select('*')
+            .single()
+
+        if (error) throw error
         return NextResponse.json(portfolio)
     } catch (error) {
+        // console.error("Update Error", error)
         return NextResponse.json({ error: 'Failed to update project' }, { status: 500 })
     }
 }
@@ -32,7 +37,7 @@ export async function DELETE(
     request: Request,
     { params }: { params: Promise<{ id: string }> }
 ) {
-    const session = await getSession()
+    const session = await getServerSession(authOptions)
     if (!session) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
@@ -40,9 +45,13 @@ export async function DELETE(
     const { id } = await params
 
     try {
-        await prisma.portfolio.delete({
-            where: { id },
-        })
+        const { error } = await supabase
+            .from('Portfolio')
+            .delete()
+            .eq('id', id)
+
+        if (error) throw error
+
         return NextResponse.json({ success: true })
     } catch (error) {
         return NextResponse.json({ error: 'Failed to delete project' }, { status: 500 })

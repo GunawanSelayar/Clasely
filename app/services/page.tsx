@@ -1,11 +1,11 @@
-import { prisma } from '@/lib/prisma'
+import { supabase } from "@/lib/supabase"
 
 export const dynamic = 'force-dynamic'
 
 async function getServices() {
     try {
-        const services = await prisma.service.findMany()
-        return services
+        const { data: services } = await supabase.from('Service').select('*')
+        return services || []
     } catch (error) {
         console.error('Failed to fetch services:', error)
         return []
@@ -34,10 +34,10 @@ export default async function Services() {
 
             <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 w-full">
                 <div className="mx-auto max-w-2xl lg:text-center">
-                    <h2 className="text-sm font-bold tracking-[0.2em] text-indigo-400 uppercase bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400 animate-fade-in-up">
-                        Layanan Kami
-                    </h2>
-                    <p className="mt-3 text-4xl font-bold text-white sm:text-6xl animate-fade-in-up [animation-delay:100ms] opacity-0 fill-mode-forwards">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 text-xs font-medium mb-4 text-white/80 backdrop-blur-sm bg-white/5 animate-fade-in-up">
+                        ✨ Layanan Kami
+                    </div>
+                    <p className="mt-3 text-3xl font-bold text-white sm:text-5xl animate-fade-in-up [animation-delay:100ms] opacity-0 fill-mode-forwards">
                         Solusi Digital Premium
                     </p>
                     <p className="mt-6 text-lg leading-8 text-gray-300 animate-fade-in-up [animation-delay:200ms] opacity-0 fill-mode-forwards">

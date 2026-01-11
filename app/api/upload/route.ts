@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server'
 import { writeFile, mkdir } from 'fs/promises'
 import path from 'path'
-import { getSession } from '@/lib/auth'
+import { getServerSession } from "next-auth"
+import { authOptions } from "@/lib/auth"
 
 export async function POST(request: Request) {
-    const session = await getSession()
+    const session = await getServerSession(authOptions)
     if (!session) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }

@@ -1,24 +1,27 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { BarChart3, Code2, Megaphone, Zap } from "lucide-react"
+import { iconMap } from "@/lib/icons"
+import { Zap } from "lucide-react"
 
 export default function ServicesSection({ services }: { services: any[] }) {
 
     // Fallback data if DB is empty or fails
     const displayServices = services.length > 0 ? services : [
-        { id: '1', title: 'Konsultasi Bisnis', description: 'Analisis mendalam untuk pengembangan strategi bisnis Anda.', icon: 'chart' },
-        { id: '2', title: 'Pengembangan Web', description: 'Website modern dan responsif untuk identitas digital Anda.', icon: 'code' },
-        { id: '3', title: 'Digital Marketing', description: 'Strategi pemasaran digital yang tepat sasaran.', icon: 'megaphone' },
+        { id: '1', title: 'Konsultasi Bisnis', description: 'Analisis mendalam untuk pengembangan strategi bisnis Anda.', icon: 'BarChart3' },
+        { id: '2', title: 'Pengembangan Web', description: 'Website modern dan responsif untuk identitas digital Anda.', icon: 'Code2' },
+        { id: '3', title: 'Digital Marketing', description: 'Strategi pemasaran digital yang tepat sasaran.', icon: 'Megaphone' },
     ]
 
     const getIcon = (iconName: string) => {
-        switch (iconName) {
-            case 'chart': return <BarChart3 className="w-8 h-8" />;
-            case 'code': return <Code2 className="w-8 h-8" />;
-            case 'megaphone': return <Megaphone className="w-8 h-8" />;
-            default: return <Zap className="w-8 h-8" />;
-        }
+        // Handle old "chart", "code" mappings just in case or direct map lookup
+        let mappedName = iconName
+        if (iconName === 'chart') mappedName = 'BarChart3'
+        if (iconName === 'code') mappedName = 'Code2'
+        if (iconName === 'megaphone') mappedName = 'Megaphone'
+
+        const Icon = iconMap[mappedName] || Zap
+        return <Icon className="w-8 h-8" />
     }
 
     return (
@@ -70,7 +73,7 @@ export default function ServicesSection({ services }: { services: any[] }) {
                                 transition={{ delay: 0.3 + (index * 0.1) }}
                                 className="group relative flex flex-col rounded-3xl bg-white/5 p-8 border border-white/5 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:bg-white/10 hover:border-indigo-500/30 hover:shadow-[0_0_50px_-10px_rgba(99,102,241,0.2)]"
                             >
-                                <dt className="flex flex-col gap-y-4">
+                                <div className="flex flex-col gap-y-4">
                                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 ring-1 ring-white/10 group-hover:from-indigo-500 group-hover:to-purple-500 transition-all duration-300 shadow-lg group-hover:shadow-indigo-500/50">
                                         <span className="text-white group-hover:scale-110 transition-transform duration-300">
                                             {getIcon(service.icon)}
@@ -79,10 +82,10 @@ export default function ServicesSection({ services }: { services: any[] }) {
                                     <div className="text-xl font-bold leading-7 text-white group-hover:text-indigo-300 transition-colors">
                                         {service.title}
                                     </div>
-                                </dt>
-                                <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-gray-400 group-hover:text-gray-300 transition-colors">
+                                </div>
+                                <div className="mt-4 flex flex-auto flex-col text-base leading-7 text-gray-400 group-hover:text-gray-300 transition-colors">
                                     <p className="flex-auto font-light tracking-wide">{service.description}</p>
-                                </dd>
+                                </div>
                             </motion.div>
                         ))}
                     </div>

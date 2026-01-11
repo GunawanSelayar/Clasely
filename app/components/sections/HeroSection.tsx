@@ -1,5 +1,6 @@
 "use client"
 
+import { cn } from "@/lib/utils"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { ArrowRight, CheckCircle, ChevronRight } from "lucide-react"
@@ -63,23 +64,7 @@ export default function HeroSection({ portfolioItems }: { portfolioItems: any[] 
                         </Link>
                     </div>
 
-                    {/* STATS */}
-                    <div className="mt-10 flex gap-10 text-sm">
-                        {[
-                            { value: "4+", label: "Tahun Pengalaman" },
-                            { value: "50+", label: "Proyek Selesai" },
-                        ].map((item) => (
-                            <div
-                                key={item.label}
-                                className="flex items-center gap-3 hover:translate-x-1 transition"
-                            >
-                                <div className="h-11 w-11 rounded-full bg-white text-black flex items-center justify-center font-bold">
-                                    {item.value}
-                                </div>
-                                <span className="text-gray-400">{item.label}</span>
-                            </div>
-                        ))}
-                    </div>
+
                 </motion.div>
 
                 {/* RIGHT – SLIDER */}
@@ -90,14 +75,10 @@ export default function HeroSection({ portfolioItems }: { portfolioItems: any[] 
                     className="hidden lg:flex items-center justify-center h-[420px]"
                 >
                     <div
-                        className="
-                relative w-full max-w-lg
-                rounded-3xl
-                bg-black
-                p-3
-                ring-1 ring-white/10
-                shadow-[0_30px_70px_-15px_rgba(0,0,0,0.9)]
-              "
+                        className={cn(
+                            "relative w-full max-w-lg rounded-3xl bg-black p-3",
+                            "ring-1 ring-white/10 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.9)]"
+                        )}
                     >
                         <div className="overflow-hidden rounded-2xl bg-white">
                             <PortfolioSlider items={portfolioItems} />

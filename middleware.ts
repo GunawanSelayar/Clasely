@@ -1,27 +1,21 @@
-import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
-import { decrypt } from '@/lib/auth'
+import { withAuth } from "next-auth/middleware"
+import { NextResponse } from "next/server"
 
-export async function middleware(request: NextRequest) {
-    const path = request.nextUrl.pathname
-
-    if (path.startsWith('/admin') && !path.startsWith('/admin/login')) {
-        const session = request.cookies.get('session')?.value
-
-        if (!session) {
-            return NextResponse.redirect(new URL('/admin/login', request.url))
-        }
-
-        const payload = await decrypt(session)
-        if (!payload) {
-            // Invalid token
-            return NextResponse.redirect(new URL('/admin/login', request.url))
-        }
+export default withAuth(
+    function middleware(req) {
+        // Logic tambahan jika perlu (misal validasi role spesifik per path)
+        return NextResponse.next()
+    },
+    {
+        callbacks: {
+            authorized: ({ token }) => !!token // Hanya izinkan jika ada token (sudah login)
+        },
+        pages: {
+            signIn: "/admin/login",
+        },
     }
-
-    return NextResponse.next()
-}
+)
 
 export const config = {
-    matcher: ['/admin/:path*'],
+    matcher: ["/admin/dashboard/:path*", "/admin/profile/:path*", "/admin/services/:path*", "/admin/portfolio/:path*", "/admin/messages/:path*"]
 }

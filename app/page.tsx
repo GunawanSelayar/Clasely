@@ -1,5 +1,4 @@
-import { prisma } from "@/lib/prisma"
-import LiquidBackground from "@/app/components/LiquidBackground"
+import { supabase } from "@/lib/supabase"
 import HeroSection from "./components/sections/HeroSection"
 import AboutSection from "./components/sections/AboutSection"
 import ServicesSection from "./components/sections/ServicesSection"
@@ -11,30 +10,28 @@ import WhyUsSection from "./components/sections/WhyUsSection"
 export const dynamic = 'force-dynamic'
 
 async function getData() {
-  const [portfolioItems, profile, services, allProjects] = await Promise.all([
+  const [
+    { data: portfolioItems },
+    { data: profile },
+    { data: services },
+    { data: allProjects }
+  ] = await Promise.all([
     // Hero slider items (top 5 recent)
-    prisma.portfolio.findMany({
-      take: 5,
-      orderBy: { createdAt: "desc" },
-      select: {
-        id: true,
-        title: true,
-        client: true,
-        imageUrl: true,
-        description: true,
-      },
-    }),
+    supabase.from('Portfolio').select('id, title, client, imageUrl, description').order('createdAt', { ascending: false }).limit(5),
     // Company Profile
-    prisma.companyProfile.findFirst(),
+    supabase.from('CompanyProfile').select('*').single(),
     // Services
-    prisma.service.findMany(),
+    supabase.from('Service').select('*'),
     // All Portfolio projects for grid
-    prisma.portfolio.findMany({
-      orderBy: { createdAt: "desc" }
-    })
+    supabase.from('Portfolio').select('*').order('createdAt', { ascending: false })
   ])
 
-  return { portfolioItems, profile, services, allProjects }
+  return {
+    portfolioItems: portfolioItems || [],
+    profile: profile || null,
+    services: services || [],
+    allProjects: allProjects || []
+  }
 }
 
 export default async function Home() {
@@ -42,7 +39,6 @@ export default async function Home() {
 
   return (
     <main className="relative min-h-screen bg-black text-white scroll-smooth selection:bg-indigo-500 selection:text-white overflow-x-hidden">
-      <LiquidBackground />
       <div className="relative z-10">
         <HeroSection portfolioItems={portfolioItems} />
         <WhyUsSection />

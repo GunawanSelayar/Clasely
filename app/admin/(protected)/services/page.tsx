@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import IconPicker from "@/app/admin/components/IconPicker"
 
 type Service = {
     id: string
@@ -174,14 +175,10 @@ export default function ServicesManager() {
                                     />
                                 </div>
                                 <div>
-                                    <label htmlFor="icon" className="block text-sm font-semibold text-gray-300">Icon (Emoji/Kode)</label>
-                                    <input
-                                        type="text"
-                                        id="icon"
+                                    <label className="block text-sm font-semibold text-gray-300 mb-2">Pilih Icon</label>
+                                    <IconPicker
                                         value={formData.icon}
-                                        onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
-                                        className="mt-2 block w-full rounded-xl border-0 bg-black/50 px-4 py-3 text-white shadow-sm ring-1 ring-inset ring-white/10 placeholder:text-gray-600 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6"
-                                        placeholder="Contoh: 💻, chart, code"
+                                        onChange={(val) => setFormData({ ...formData, icon: val })}
                                     />
                                 </div>
                                 <div className="mt-8 sm:grid sm:grid-flow-row-dense sm:grid-cols-2 sm:gap-3">

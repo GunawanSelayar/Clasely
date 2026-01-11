@@ -1,0 +1,116 @@
+
+> clasely@0.1.0 lint
+> eslint
+
+
+C:\Users\gunaw\Documents\Project\clasely\app\about\page.tsx
+  34:18  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\admin\(auth)\forgot-password\page.tsx
+   5:25  warning  'ArrowRight' is defined but never used         @typescript-eslint/no-unused-vars
+  12:12  warning  'devToken' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  37:18  warning  'err' is defined but never used                @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\admin\(auth)\login\page.tsx
+  35:18  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\admin\(auth)\reset-password\page.tsx
+   4:8   warning  'Link' is defined but never used  @typescript-eslint/no-unused-vars
+  35:18  warning  'err' is defined but never used   @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\admin\(protected)\portfolio\page.tsx
+    4:8   warning  'Image' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   59:18  warning  'err' is defined but never used                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+   86:18  warning  'error' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+   96:18  warning  'err' is defined but never used                                                                                                                                                                                                                                                          @typescript-eslint/no-unused-vars
+  132:37  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\gunaw\Documents\Project\clasely\app\admin\(protected)\profile\page.tsx
+  30:30  warning  'e' is defined but never used      @typescript-eslint/no-unused-vars
+  62:18  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\admin\(protected)\security\page.tsx
+  31:18  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\admin\(protected)\services\page.tsx
+  58:18  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+  73:18  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\admin\(protected)\users\page.tsx
+    9:40  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   68:18  warning  'err' is defined but never used           @typescript-eslint/no-unused-vars
+   90:18  warning  'error' is defined but never used         @typescript-eslint/no-unused-vars
+  114:18  warning  'error' is defined but never used         @typescript-eslint/no-unused-vars
+  121:35  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\gunaw\Documents\Project\clasely\app\api\admin\change-password\route.ts
+   9:24  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  49:14  warning  'error' is defined but never used         @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\api\admin\create\route.ts
+   9:24  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  57:27  warning  '_' is assigned a value but never used    @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\api\admin\users\[id]\route.ts
+  60:27  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  77:14  warning  'error' is defined but never used         @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\api\admin\users\route.ts
+  23:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\api\auth\[...nextauth]\route.ts
+  1:10  warning  'getServerSession' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\api\portfolio\[id]\route.ts
+  30:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+  56:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\api\portfolio\route.ts
+  15:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+  46:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\api\profile\route.ts
+  16:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\api\services\[id]\route.ts
+  31:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+  56:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\api\services\route.ts
+  16:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+  40:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\api\upload\route.ts
+  27:14  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\components\sections\AboutSection.tsx
+   6:62  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  24:18  warning  'e' is defined but never used             @typescript-eslint/no-unused-vars
+
+C:\Users\gunaw\Documents\Project\clasely\app\components\sections\HeroSection.tsx
+  6:22  warning  'CheckCircle' is defined but never used   @typescript-eslint/no-unused-vars
+  9:75  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\gunaw\Documents\Project\clasely\app\components\sections\PortfolioSection.tsx
+  6:68  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\gunaw\Documents\Project\clasely\app\components\sections\ServicesSection.tsx
+  7:67  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\gunaw\Documents\Project\clasely\lib\auth.ts
+  58:45  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  58:56  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  65:54  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  65:66  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\gunaw\Documents\Project\clasely\lib\email.ts
+  71:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\gunaw\Documents\Project\clasely\lib\icons.ts
+  11:38  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\gunaw\Documents\Project\clasely\middleware.ts
+  5:25  warning  'req' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 53 problems (15 errors, 38 warnings)
+

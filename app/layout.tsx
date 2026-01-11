@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
+import ClientLayout from '@/app/components/ClientLayout'
+import LiquidBackground from '@/app/components/LiquidBackground'
+import Providers from '@/app/components/Providers'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -15,11 +16,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Clasely Services | Solusi Profesional Terpercaya',
-  description: 'Kami menyediakan layanan jasa profesional terbaik untuk kebutuhan bisnis Anda.',
+  title: 'Clasely',
 }
-
-import LiquidBackground from '@/app/components/LiquidBackground'
 
 export default function RootLayout({
   children,
@@ -27,31 +25,16 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="id" className="scroll-smooth">
-      <body
-        className={`
-          ${geistSans.variable} 
-          ${geistMono.variable} 
-          font-sans 
-          antialiased 
-          min-h-screen 
-          flex 
-          flex-col 
-          bg-black 
-          text-white
-          relative
-        `}
-      >
+    <html lang="id" className="scroll-smooth" suppressHydrationWarning>
+      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased min-h-screen flex flex-col bg-black text-white relative`}>
         {/* Global Liquid Background */}
         <LiquidBackground />
 
-        <Navbar />
-
-        <main className="flex-1 pt-20 relative z-10">
-          {children}
-        </main>
-
-        <Footer />
+        <Providers>
+          <ClientLayout>
+            {children}
+          </ClientLayout>
+        </Providers>
       </body>
     </html>
   )

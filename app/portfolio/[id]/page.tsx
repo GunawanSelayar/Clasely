@@ -1,4 +1,4 @@
-import { prisma } from '@/lib/prisma'
+import { supabase } from "@/lib/supabase"
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -11,9 +11,12 @@ interface Props {
 
 async function getPortfolioItem(id: string) {
     try {
-        const item = await prisma.portfolio.findUnique({
-            where: { id },
-        })
+        const { data: item } = await supabase
+            .from('Portfolio')
+            .select('*')
+            .eq('id', id)
+            .single()
+
         return item
     } catch (error) {
         console.error('Failed to fetch portfolio item:', error)
@@ -108,7 +111,7 @@ export default async function PortfolioDetail({ params }: Props) {
                                     <div className="sm:col-span-2 pt-6 border-t border-white/5">
                                         <dt className="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2">Teknologi</dt>
                                         <dd className="flex flex-wrap gap-2">
-                                            {item.technologies.split(',').map((tech, i) => (
+                                            {item.technologies.split(',').map((tech: string, i: number) => (
                                                 <span key={i} className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-white ring-1 ring-inset ring-white/20">
                                                     {tech.trim()}
                                                 </span>

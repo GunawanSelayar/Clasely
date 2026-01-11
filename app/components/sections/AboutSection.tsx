@@ -10,6 +10,30 @@ export default function AboutSection({ profile }: { profile: any }) {
     const vision = profile?.vision || "Menjadi mitra strategis terpercaya yang memberikan dampak positif berkelanjutan bagi bisnis klien."
     const mission = profile?.mission || "Memberikan layanan berkualitas tinggi, inovatif, dan berorientasi pada hasil dengan menjunjung tinggi integritas."
 
+    // Parse mission from DB
+    let missionList: string[] = []
+    if (profile?.mission) {
+        try {
+            const rawMission = profile.mission
+            if (Array.isArray(rawMission)) {
+                missionList = rawMission.map(v => String(v))
+            } else if (typeof rawMission === 'string') {
+                if (rawMission.trim().startsWith('[')) {
+                    missionList = JSON.parse(rawMission)
+                } else {
+                    missionList = rawMission.split('\n').filter(line => line.trim() !== '')
+                }
+            }
+        } catch (e) {
+            missionList = [profile.mission]
+        }
+    } else {
+        missionList = [
+            "Memberikan layanan berkualitas tinggi, inovatif, dan berorientasi pada hasil dengan menjunjung tinggi integritas.",
+            "Membangun hubungan jangka panjang yang strategis dengan klien."
+        ]
+    }
+
     // Parse values from DB
     let valuesList: string[] = []
     if (profile?.values) {
@@ -92,7 +116,18 @@ export default function AboutSection({ profile }: { profile: any }) {
                                 Misi
                             </dt>
                             <dd className="mt-3 flex flex-auto flex-col text-sm leading-6 text-gray-300 group-hover:text-gray-100 transition-colors">
-                                <p className="flex-auto whitespace-pre-line">{mission}</p>
+                                <div className="space-y-3">
+                                    {missionList.map((item, index) => (
+                                        <div key={index} className="group/item flex items-start md:items-center gap-4 pb-3 border-b border-white/10 last:border-0 hover:border-white/30 transition-colors">
+                                            <span className="text-xl font-mono font-bold text-gray-600 group-hover/item:text-pink-500 transition-colors">
+                                                {String(index + 1).padStart(2, '0')}
+                                            </span>
+                                            <p className="flex-grow text-sm text-gray-300 group-hover/item:text-white transition-colors leading-relaxed">
+                                                {item}
+                                            </p>
+                                        </div>
+                                    ))}
+                                </div>
                             </dd>
                         </motion.div>
 
@@ -111,14 +146,18 @@ export default function AboutSection({ profile }: { profile: any }) {
                                 Nilai
                             </dt>
                             <dd className="mt-3 flex flex-auto flex-col text-sm leading-6 text-gray-300 group-hover:text-gray-100 transition-colors">
-                                <ul className="grid grid-cols-2 gap-2">
+                                <div className="space-y-3">
                                     {valuesList.map((val, idx) => (
-                                        <li key={idx} className="flex items-center gap-2">
-                                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                                            {val}
-                                        </li>
+                                        <div key={idx} className="group/item flex items-start md:items-center gap-4 pb-3 border-b border-white/10 last:border-0 hover:border-white/30 transition-colors">
+                                            <span className="text-xl font-mono font-bold text-gray-600 group-hover/item:text-emerald-500 transition-colors">
+                                                {String(idx + 1).padStart(2, '0')}
+                                            </span>
+                                            <p className="flex-grow text-sm text-gray-300 group-hover/item:text-white transition-colors leading-relaxed">
+                                                {val}
+                                            </p>
+                                        </div>
                                     ))}
-                                </ul>
+                                </div>
                             </dd>
                         </motion.div>
                     </dl>
